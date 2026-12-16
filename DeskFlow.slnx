@@ -1,0 +1,9 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/DeskFlow.Domain/DeskFlow.Domain.csproj" />
+    <Project Path="src/DeskFlow.Web/DeskFlow.Web.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/DeskFlow.Domain.Tests/DeskFlow.Domain.Tests.csproj" Id="f608ee66-1883-4b13-9c5a-daed9220f7c4" />
+  </Folder>
+</Solution>
