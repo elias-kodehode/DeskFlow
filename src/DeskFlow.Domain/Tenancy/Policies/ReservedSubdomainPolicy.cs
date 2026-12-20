@@ -5,7 +5,17 @@ namespace DeskFlow.Domain.Tenancy.Policies;
 
 public static class ReservedSubdomainPolicy
 {
-	private static readonly FrozenSet<string> RestrictedSubdomains = ["admin", "login"];
+	private static readonly FrozenSet<string> ReservedSubdomains =
+	[
+		"admin",
+		"administrator",
+		"admin-portal",
+		"api",
+		"auth",
+		"login",
+		"support",
+		"www"
+	];
 
-	public static bool IsRestricted(Subdomain subdomain) => RestrictedSubdomains.Contains(subdomain.Value);
+	public static bool IsReserved(Subdomain subdomain) => ReservedSubdomains.Contains(subdomain.Value);
 }

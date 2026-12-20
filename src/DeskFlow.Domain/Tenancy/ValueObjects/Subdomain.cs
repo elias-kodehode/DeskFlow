@@ -30,12 +30,12 @@ public sealed record Subdomain
 
 	private static InvalidSubdomain? ValidateSubdomain(string subdomain) => subdomain switch
 	{
+		{ Length: < MinLength } => new InvalidSubdomain($"Subdomain must contain at least {MinLength} characters"),
+		{ Length: > MaxLength } => new InvalidSubdomain($"Subdomain cannot contain more than {MaxLength} characters"),
 		_ when subdomain.Any(c => !char.IsAsciiLetterOrDigit(c) && c != '-') => new InvalidSubdomain("Subdomain can only contain ASCII letters, digits and hyphens."),
 		_ when subdomain.StartsWith('-') => new InvalidSubdomain("Subdomain cannot start with a hyphen"),
 		_ when subdomain.EndsWith('-') => new InvalidSubdomain("Subdomain cannot end with a hyphen"),
 		_ when subdomain.Contains("--") => new InvalidSubdomain("Subdomain cannot contain consecutive hyphens"),
-		{ Length: < MinLength } => new InvalidSubdomain($"Subdomain must contain at least {MinLength} characters"),
-		{ Length: > MaxLength } => new InvalidSubdomain($"Subdomain cannot contain more than {MaxLength} characters"),
 		_ => null
 	};
 }

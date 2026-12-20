@@ -43,4 +43,46 @@ public class SubdomainTests
 		var result = Subdomain.Create(value);
 		Assert.True(result is InvalidSubdomain);
 	}
+
+	[Theory]
+	[InlineData("")]
+	[InlineData(" ")]
+	[InlineData("   ")]
+	[InlineData("A")]
+	[InlineData("AB")]
+	public void Create_WithInvalidValue_ReturnsInvalidSubdomain(string subdomain)
+	{
+		//ACT
+		var invalidSubdomainResult = Subdomain.Create(subdomain);
+
+		//ASSERT
+		Assert.IsType<InvalidSubdomain>(invalidSubdomainResult.Value);
+	}
+
+	[Theory]
+	[InlineData(3)]
+	[InlineData(63)]
+	public void Create_WithValidLength_ReturnsSubdomain(int length)
+	{
+		//ARRANGE
+		string value = new string('a', length);
+
+		//ACT
+		var result = Subdomain.Create(value);
+
+		//ASSERT
+		Assert.IsType<Subdomain>(result.Value);
+	}
+
+	[Theory]
+	[InlineData(2)]
+	[InlineData(64)]
+	public void Create_WithInvalidLength_ReturnsInvalidSubdomain(int length)
+	{
+		string value = new string('a', length);
+
+		var result = Subdomain.Create(value);
+
+		Assert.IsType<InvalidSubdomain>(result.Value);
+	}
 }
