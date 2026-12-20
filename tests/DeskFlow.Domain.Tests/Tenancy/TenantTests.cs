@@ -51,6 +51,41 @@ public class TenantTests
 		Assert.False(tenant.IsActive);
 	}
 
+
+	[Theory]
+	[InlineData(true)]
+	[InlineData(false)]
+	public void Rehydrate_WithExistingTenant_RestoresPersistedState(bool isActive)
+	{
+		//ARRANGE
+		Guid id = Guid.CreateVersion7();
+		TenantName name = ValidTenantName;
+		Subdomain subdomain = ValidSubdomain;
+		var createdAt = new DateTimeOffset(2024, 1, 1, 12, 0, 0, TimeSpan.Zero);
+		var tenant = Tenant.Rehydrate(id, name, subdomain, isActive, createdAt);
+
+		Assert.Equal(id, tenant.Id);
+		Assert.Equal(name, tenant.Name);
+		Assert.Equal(subdomain, tenant.Subdomain);
+		Assert.Equal(isActive, tenant.IsActive);
+		Assert.Equal(createdAt, tenant.CreatedAt);
+
+	}
+
+
+	[Fact]
+	public void Rehydrate_WithEmptyId_ThrowsArgumentException()
+	{
+		var createdAt = new DateTimeOffset(2024, 1, 1, 12, 0, 0, TimeSpan.Zero);
+		Assert.Throws<ArgumentException>("id", () =>
+		{
+			Tenant.Rehydrate(Guid.Empty, ValidTenantName, ValidSubdomain, true, createdAt);
+		});
+	}
+
+
+
+
 	private static Tenant CreateValidTenant()
 	{
 		return new Tenant(ValidTenantName, ValidSubdomain);

@@ -1,4 +1,9 @@
 <Solution>
+  <Folder Name="/Solution Items/">
+    <File Path=".env" />
+    <File Path=".env.example" />
+    <File Path="docker-compose.yml" />
+  </Folder>
   <Folder Name="/src/">
     <Project Path="src/DeskFlow.Domain/DeskFlow.Domain.csproj" />
     <Project Path="src/DeskFlow.Infrastructure/DeskFlow.Infrastructure.csproj" Id="08836deb-dd21-4e38-b01b-abcea0c9ac65" />
