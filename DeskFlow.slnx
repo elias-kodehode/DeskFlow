@@ -5,12 +5,15 @@
     <File Path="docker-compose.yml" />
   </Folder>
   <Folder Name="/src/">
+    <Project Path="src/DeskFlow.AppHost/DeskFlow.AppHost.csproj" />
     <Project Path="src/DeskFlow.Domain/DeskFlow.Domain.csproj" />
     <Project Path="src/DeskFlow.Infrastructure/DeskFlow.Infrastructure.csproj" Id="08836deb-dd21-4e38-b01b-abcea0c9ac65" />
     <Project Path="src/DeskFlow.Migrations/DeskFlow.Migrations.csproj" Id="dac0d741-1e36-47fc-95f6-52c50d6e181b" />
+    <Project Path="src/DeskFlow.ServiceDefaults/DeskFlow.ServiceDefaults.csproj" />
     <Project Path="src/DeskFlow.Web/DeskFlow.Web.csproj" />
   </Folder>
   <Folder Name="/tests/">
     <Project Path="tests/DeskFlow.Domain.Tests/DeskFlow.Domain.Tests.csproj" Id="f608ee66-1883-4b13-9c5a-daed9220f7c4" />
+    <Project Path="tests/DeskFlow.Infrastructure.Tests/DeskFlow.Infrastructure.Tests.csproj" Id="8498cda7-3a08-479b-b146-53e345ed413b" />
   </Folder>
 </Solution>

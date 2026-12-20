@@ -41,13 +41,66 @@ public sealed class TenantRepository(DbConnectionFactory dbConnectionFactory) : 
 		};
 	}
 
-	public Task<Tenant?> GetByIdAsync(Guid id, CancellationToken cancellationToken = default)
+	public async Task<Tenant?> GetByIdAsync(Guid id, CancellationToken cancellationToken = default)
 	{
-		throw new NotImplementedException();
+		await using var connection = await dbConnectionFactory.OpenConnectionAsync(cancellationToken);
+		const string sql = """
+			SELECT 
+				id AS "Id",
+				name AS "Name",
+				subdomain AS "Subdomain",
+				is_active AS "IsActive",
+				created_at AS "CreatedAt"
+			FROM tenants
+			WHERE Id = @Id;
+			""";
+
+		var command = new CommandDefinition(
+			commandText: sql,
+			parameters: new { Id = id },
+			cancellationToken: cancellationToken);
+
+		var row = await connection.QuerySingleOrDefaultAsync<TenantRow>(command);
+
+		return row is null ? null : MapToTenant(row);
+
 	}
 
-	public Task<Tenant?> GetBySubdomainAsync(Subdomain subdomain, CancellationToken cancellationToken = default)
+	public async Task<Tenant?> GetBySubdomainAsync(Subdomain subdomain, CancellationToken cancellationToken = default)
 	{
-		throw new NotImplementedException();
+		await using var connection = await dbConnectionFactory.OpenConnectionAsync(cancellationToken);
+		const string sql = """
+			SELECT 
+				id AS "Id",
+				name AS "Name",
+				subdomain AS "Subdomain",
+				is_active AS "IsActive",
+				created_at AS "CreatedAt"
+			FROM tenants
+			WHERE subdomain = @Subdomain;
+			""";
+
+		var command = new CommandDefinition(
+			commandText: sql,
+			parameters: new { Subdomain = subdomain.Value },
+			cancellationToken: cancellationToken);
+
+		var row = await connection.QuerySingleOrDefaultAsync<TenantRow>(command);
+
+		return row is null ? null : MapToTenant(row);
+
+	}
+
+
+	private static Tenant MapToTenant(TenantRow row)
+	{
+		var nameResult = TenantName.Create(row.Name);
+		var subdomainResult = Subdomain.Create(row.Subdomain);
+		return (nameResult, subdomainResult) switch
+		{
+			(TenantName name, Subdomain subdomain) => Tenant.Rehydrate(row.Id, name, subdomain, row.IsActive, row.CreatedAt),
+			(InvalidTenantName error, _) => throw new InvalidOperationException($"Tenant {row.Id} has an invalid name: {error.Message}"),
+			(_, InvalidSubdomain error) => throw new InvalidOperationException($"Tenant {row.Id} has an invalid subdomain: {error.Message}")
+		};
 	}
 }

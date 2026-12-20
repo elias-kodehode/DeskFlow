@@ -1,34 +1,16 @@
-﻿using System.Reflection;
-using DbUp;
-using Npgsql;
+﻿using DeskFlow.Migrations;
 
-var password = Environment.GetEnvironmentVariable("POSTGRES_PASSWORD");
+var connectionString = Environment.GetEnvironmentVariable("ConnectionStrings__deskflow");
 
-if(string.IsNullOrWhiteSpace(password))
+
+
+if(string.IsNullOrWhiteSpace(connectionString))
 {
-	Console.Error.WriteLine("POSTGRES_PASSWORD is missing.");
+	Console.Error.WriteLine("ConnectionStrings__deskflow is missing.");
 	return 2;
 }
-var connectionStringBuilder = new NpgsqlConnectionStringBuilder
-{
-	Host = "localhost",
-	Port = 5432,
-	Database = "deskflow",
-	Username = "deskflow",
-	Password = password
-};
 
-var connectionString = connectionStringBuilder.ConnectionString;
-
-var upgrader = DeployChanges.To
-	.PostgresqlDatabase(connectionString)
-	.WithScriptsEmbeddedInAssembly(Assembly.GetExecutingAssembly())
-	.WithTransactionPerScript()
-	.LogToConsole()
-	.Build();
-
-
-var result = upgrader.PerformUpgrade();
+var result = MigrationRunner.Run(connectionString);
 
 if(!result.Successful)
 {

@@ -1,0 +1,8 @@
+{
+  "appHost": {
+    "path": "DeskFlow.AppHost.csproj"
+  },
+  "sdk": {
+    "version": "17.0.2"
+  }
+}
